@@ -1,0 +1,34 @@
+# Homebrew Bundle file — installed via `brew bundle` from the yadm bootstrap.
+# Run manually with: brew bundle --file=~/.config/yadm/Brewfile
+
+tap "neilotoole/sq"
+
+brew "atuin"
+brew "bat"
+brew "bottom"
+brew "docker"
+brew "docker-compose"
+brew "fd"
+brew "fzf"
+brew "fish"
+brew "helix"
+brew "jq"
+brew "lazydocker"
+brew "lazygit"
+brew "neilotoole/sq/sq", trusted: true
+brew "node"
+brew "pnpm"
+brew "qsv"
+brew "rsync"
+brew "rust-analyzer"
+brew "tabiew"
+brew "yazi"
+brew "zoxide"
+
+cask "firefox"
+cask "font-jetbrains-mono"
+cask "ghostty"
+cask "orbstack"
+cask "tableplus"
+cask "tailscale-app"
+cask "zed"

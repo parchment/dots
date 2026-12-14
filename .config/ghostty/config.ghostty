@@ -1,0 +1,39 @@
+command = /opt/homebrew/bin/fish
+
+font-family = JetBrains Mono
+font-size = 13
+
+background = #0A0A0A
+foreground = #ffffff
+cursor-color = #ffffff
+
+# Black
+palette = 0=#666666
+# Red
+palette = 1=#ff6188
+# Green
+palette = 2=#a9dc76
+# Yellow
+palette = 3=#ffd866
+# Blue
+palette = 4=#78b4f3
+# Magenta
+palette = 5=#fc9867
+# Cyan
+palette = 6=#ab9df2
+# White
+palette = 7=#ffffff
+
+# Bright colors
+palette = 8=#999999
+palette = 9=#ff92a8
+palette = 10=#c3f09a
+palette = 11=#ffe599
+palette = 12=#a8d0ff
+palette = 13=#ffb899
+palette = 14=#c8bdff
+palette = 15=#ffffff
+
+window-padding-x = 15
+window-padding-y = 15
+window-decoration = true

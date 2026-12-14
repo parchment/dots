@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Idempotent git identity setup: creates the untracked git/config.local
+# (see the [include] in git/config) if it doesn't exist yet.
+set -euo pipefail
+
+ok()   { printf "\033[1;32m[OK]\033[0m    %s\n" "$*"; }
+fail() { printf "\033[1;31m[FAIL]\033[0m  %s\n" "$*"; }
+
+CONFIG_LOCAL="$HOME/.config/git/config.local"
+
+if [[ -f "$CONFIG_LOCAL" ]]; then
+  ok "git identity: already configured ($CONFIG_LOCAL)"
+  exit 0
+fi
+
+if [[ ! -t 0 ]]; then
+  fail "git identity: $CONFIG_LOCAL missing and no terminal to prompt; run 'setup_git_identity' manually"
+  exit 1
+fi
+
+read -rp "Git user.name: " git_name
+read -rp "Git user.email: " git_email
+
+if [[ -z "$git_name" || -z "$git_email" ]]; then
+  fail "git identity: name and email are required"
+  exit 1
+fi
+
+mkdir -p "$(dirname "$CONFIG_LOCAL")"
+cat > "$CONFIG_LOCAL" <<EOF
+[user]
+	name = $git_name
+	email = $git_email
+EOF
+
+ok "git identity: wrote $CONFIG_LOCAL"
